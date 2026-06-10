@@ -24,14 +24,14 @@ export const PROJECTS = [
 ];
 
 export const STATS = [
-  { num: '50+', label: 'Projectos entregues' },
-  { num: '5+', label: 'Anos de experiência' },
+  { num: '6+', label: 'Projectos entregues' },
+  { num: '8+', label: 'Anos de experiência' },
   { num: '100%', label: 'Suporte local' },
 ];
 
 export const CONTACT_INFO = {
-  phone: '+245 955 000 000',
-  whatsapp: 'https://wa.me/245955000000',
-  email: 'hello@bissaudigital.com',
+  phone: '+245 957 933 333 / 966 797 364',
+  whatsapp: 'https://wa.me/245957933333',
+  email: 'contact@wetechgroupe.com',
   location: 'Bissau, Guiné-Bissau',
 };

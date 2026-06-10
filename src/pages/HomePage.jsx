@@ -47,7 +47,7 @@ export default function HomePage() {
           </div>
           <div className="hero-visual__card hero-visual__card--float1">
             <span className="hero-visual__dot" style={{ background: '#00C896' }} />
-            <span className="syne" style={{ fontSize: '.78rem', fontWeight: 700 }}>50+ Projetos</span>
+            <span className="syne" style={{ fontSize: '.78rem', fontWeight: 700 }}>6+ Projetos</span>
           </div>
           <div className="hero-visual__card hero-visual__card--float2">
             <span className="hero-visual__dot" style={{ background: '#1A9FFF' }} />

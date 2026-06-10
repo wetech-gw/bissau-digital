@@ -88,15 +88,15 @@ export default function AboutPage() {
             </p>
             <div className="about-story__stats">
               <div className="about-stat">
-                <span className="syne about-stat__num gt">50+</span>
+                <span className="syne about-stat__num gt">6+</span>
                 <span className="about-stat__label">Projectos entregues</span>
               </div>
               <div className="about-stat">
-                <span className="syne about-stat__num gt">5+</span>
+                <span className="syne about-stat__num gt">8 +</span>
                 <span className="about-stat__label">Anos de experiência</span>
               </div>
               <div className="about-stat">
-                <span className="syne about-stat__num gt">20+</span>
+                <span className="syne about-stat__num gt">6+</span>
                 <span className="about-stat__label">Clientes activos</span>
               </div>
             </div>
@@ -107,7 +107,7 @@ export default function AboutPage() {
                 <Building2 size={28} strokeWidth={1.5} />
               </div>
               <div className="syne about-visual__title">Bissau Digital</div>
-              <div className="about-visual__sub">Fundada em 2019</div>
+              <div className="about-visual__sub">Fundada em 2018</div>
               <div className="about-visual__divider" />
               <div className="about-visual__row">
                 <span className="about-visual__dot" style={{ background: '#00C896' }} />
