@@ -9,17 +9,21 @@ export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sent, setSent] = useState(false);
 
-  const onSubmit = () => {
+  const onSubmit = (event) => {
+    event.preventDefault();
     if (!form.name || !form.email || !form.message) return;
     setSent(true);
-    setTimeout(() => { setSent(false); setForm({ name: '', email: '', message: '' }); }, 4000);
+    setTimeout(() => {
+      setSent(false);
+      setForm({ name: '', email: '', message: '' });
+    }, 4000);
   };
 
   const contacts = [
     { icon: <Phone size={20} />, label: 'Telefone', value: CONTACT_INFO.phone, href: `tel:${CONTACT_INFO.phone}` },
     { icon: <MessageCircle size={20} />, label: 'WhatsApp', value: 'Conversar', href: CONTACT_INFO.whatsapp },
     { icon: <Mail size={20} />, label: 'Email', value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}` },
-    { icon: <MapPin size={20} />, label: 'Localização', value: CONTACT_INFO.location, href: '#' },
+    { icon: <MapPin size={20} />, label: 'Localização', value: CONTACT_INFO.location },
   ];
 
   return (
@@ -35,13 +39,23 @@ export default function ContactPage() {
           {/* Coluna esquerda — info de contacto */}
           <div className="contact-info">
             {contacts.map((c, i) => (
-              <a key={i} href={c.href} className="contact-card hover-lift">
-                <div className="grad-bg contact-card__icon">{c.icon}</div>
-                <div>
-                  <div className="contact-card__label">{c.label}</div>
-                  <div className="syne contact-card__value">{c.value}</div>
+              c.href ? (
+                <a key={i} href={c.href} className="contact-card hover-lift">
+                  <div className="grad-bg contact-card__icon">{c.icon}</div>
+                  <div>
+                    <div className="contact-card__label">{c.label}</div>
+                    <div className="syne contact-card__value">{c.value}</div>
+                  </div>
+                </a>
+              ) : (
+                <div key={i} className="contact-card hover-lift">
+                  <div className="grad-bg contact-card__icon">{c.icon}</div>
+                  <div>
+                    <div className="contact-card__label">{c.label}</div>
+                    <div className="syne contact-card__value">{c.value}</div>
+                  </div>
                 </div>
-              </a>
+              )
             ))}
           </div>
 
@@ -60,7 +74,7 @@ export default function ContactPage() {
                 </p>
               </div>
             ) : (
-              <>
+              <form onSubmit={onSubmit}>
                 <h3 className="syne" style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: 24 }}>
                   Enviar mensagem
                 </h3>
@@ -72,6 +86,7 @@ export default function ContactPage() {
                     value={form.name}
                     onChange={e => setForm({ ...form, name: e.target.value })}
                     placeholder="O seu nome"
+                    required
                   />
                 </div>
                 <div style={{ marginBottom: 14 }}>
@@ -82,6 +97,7 @@ export default function ContactPage() {
                     value={form.email}
                     onChange={e => setForm({ ...form, email: e.target.value })}
                     placeholder="email@exemplo.com"
+                    required
                   />
                 </div>
                 <div style={{ marginBottom: 20 }}>
@@ -93,16 +109,17 @@ export default function ContactPage() {
                     onChange={e => setForm({ ...form, message: e.target.value })}
                     placeholder="Conte-nos sobre o seu projecto..."
                     style={{ resize: 'vertical', fontFamily: 'inherit' }}
+                    required
                   />
                 </div>
                 <button
-                  onClick={onSubmit}
+                  type="submit"
                   className="btn-primary"
                   style={{ width: '100%', justifyContent: 'center', padding: '14px' }}
                 >
                   Enviar <Send size={16} />
                 </button>
-              </>
+              </form>
             )}
           </div>
 
